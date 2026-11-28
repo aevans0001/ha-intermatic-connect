@@ -18,21 +18,31 @@ Control compatible Intermatic Connect Wi-Fi timers from Home Assistant.
 
 ## Compatibility
 
-Developed and tested with an **Intermatic PE733P** 3-circuit Wi-Fi pool timer, configured with Circuits 1 & 2 combined and Circuit 3 separate. The PE700-FP freeze-protection accessory is also supported.
-
-**ASCEND STW700W (firmware 2.05)** supports on/off control, operating modes, and native schedules. Discovery and relay control were tested with Home Assistant 2026.10.4; mode and schedule writes have automated tests but still need live hardware validation.
+| Timer | Status |
+| --- | --- |
+| **Intermatic PE733P** 3-circuit Wi-Fi pool timer (Circuits 1 & 2 combined, Circuit 3 separate) with PE700-FP freeze-protection accessory | Supported. Circuit control, freeze-protection sensor, schedule calendar and existing entity IDs verified on Home Assistant 2026.11.2 with v0.1.10. |
+| **ASCEND STW700W** (firmware 2.05) | Supported for discovery and on/off relay control, confirmed by testers on live hardware. **Operating-mode changes and schedule writes (`set_weekly_schedule`, `set_ascend_schedule`) are covered by automated tests only and have not yet been verified on live hardware.** Please report results. |
 
 Other Intermatic Connect cloud timers may work, but they need tester feedback before being considered supported.
 
 ## Installation
 
-### HACS (custom repository)
+### HACS (recommended)
 
-1. In HACS, open **Integrations** and select the three-dot menu.
-2. Select **Custom repositories**.
-3. Add this repository as category **Integration**.
-4. Search for **Intermatic Connect** and install it.
-5. Restart Home Assistant.
+Intermatic Connect is available in the HACS default repository list.
+
+1. Open **HACS** in Home Assistant.
+2. Search for **Intermatic Connect**.
+3. Select it, then select **Download**.
+4. Restart Home Assistant.
+
+### HACS custom repository (fallback)
+
+Use this only if the integration does not appear in the HACS search.
+
+1. In HACS, select the three-dot menu, then **Custom repositories**.
+2. Add `https://github.com/aevans0001/ha-intermatic-connect` with type **Integration**.
+3. Search for **Intermatic Connect**, download it, and restart Home Assistant.
 
 ### Manual
 
@@ -125,7 +135,7 @@ Never share Home Assistant's `.storage` directory, backups, or config-entry file
 
 ## Development tests
 
-Run the offline tests below; they also run in CI with Home Assistant 2026.10.4. Minimum-version compatibility remains unverified.
+Run the offline tests below; they also run in CI via `pytest-homeassistant-custom-component` 0.13.375. Minimum-version compatibility remains unverified.
 
 ```sh
 uv run --python 3.14 --with pytest-homeassistant-custom-component==0.13.375 --with aiomqtt==2.5.1 --with pycognito==2024.5.1 python -m pytest -q
